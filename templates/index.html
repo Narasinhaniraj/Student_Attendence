@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Attendance Tracker</title>
+    <style>
+        body { font-family: Arial; background: #f0f2f5; margin: 40px; }
+        h2 { color: #333; }
+        table { border-collapse: collapse; width: 70%; margin: auto; background: #fff; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: center; }
+        th { background-color: #04AA6D; color: white; }
+        button { background: #04AA6D; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-top: 20px; }
+        a { text-decoration: none; color: #04AA6D; }
+    </style>
+</head>
+<body>
+    <center>
+        <h2>📋 Smart Attendance Tracker</h2>
+        <p><strong>Date:</strong> {{ today }}</p>
+        <form action="/submit" method="POST">
+            <table>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Status</th>
+                </tr>
+                {% for s in students %}
+                <tr>
+                    <td>{{ s[1] }}</td>
+                    <td>
+                        <input type="radio" name="{{ s[0] }}" value="Present" required> Present
+                        <input type="radio" name="{{ s[0] }}" value="Absent"> Absent
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            <button type="submit">Submit Attendance</button>
+        </form>
+        <br>
+        <a href="/report">📊 View Attendance Report</a>
+    </center>
+</body>
+</html>
